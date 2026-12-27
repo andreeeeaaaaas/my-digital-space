@@ -497,17 +497,6 @@ figure.side-by-side {
   position: relative;
 }
 
-// The poster again, over the video until it first plays. iOS draws a big play button on the video
-// when it blocks autoplay (as in Low Power Mode) and CSS can't remove it, so this covers it.
-.video-cover {
-  position: absolute;
-  inset: 0;
-  background: var(--color-bg-secondary) center / contain no-repeat;
-  border-radius: $border-radius-md;
-  outline: 1px solid var(--color-image-outline);
-  outline-offset: -1px;
-}
-
 // Spans the bottom edge: play/pause on the left, the rest pushed to the right
 .video-controls {
   position: absolute;
@@ -537,10 +526,9 @@ figure.side-by-side {
 }
 
 // Touch screens have no hover, so a tap on the video toggles them instead (see video-controls.js).
-// They always show while paused, including when autoplay is blocked.
 // Hidden buttons stop catching taps, so a tap in a corner reveals them rather than pressing one blind.
 @media (hover: none) {
-  .video-frame:not(.controls-shown, .is-paused, :has(:focus-visible)) .video-controls {
+  .video-frame:not(.controls-shown, :has(:focus-visible)) .video-controls {
     opacity: 0;
 
     .video-btn {
