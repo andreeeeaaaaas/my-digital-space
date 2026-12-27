@@ -589,24 +589,70 @@ figcaption {
     opacity: 1;
     pointer-events: auto;
     visibility: visible;
+  }
 
-    #lightbox-img {
-      scale: 1;
+  // One row of images, edge to edge. The browser handles swiping and snaps to
+  // one image per flick, as in .carousel-track
+  #lightbox-track {
+    display: flex;
+    width: 100vw;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    cursor: zoom-out;
+    &::-webkit-scrollbar {
+      display: none;
     }
   }
 
-  #lightbox-img {
+  .lightbox-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px $spacing-m-24;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  img {
     max-width: 100%;
     max-height: 85vh;
     object-fit: contain;
     background: transparent;
     border-radius: $border-radius-md;
     outline: 1px solid rgba(255, 255, 255, 0.1);
-    cursor: zoom-out;
-    scale: 1;
-    transition-property: scale;
-    transition-duration: 0.05s;
-    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  #lightbox-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-s-16;
+  }
+
+  #lightbox-prev,
+  #lightbox-next {
+    display: none;
+  }
+
+  // A set from a grid: images fill the height so the controls stay put
+  &.grouped {
+    #lightbox-track {
+      flex: 1;
+      min-height: 0;
+    }
+    img {
+      max-height: 100%;
+    }
+    #lightbox-prev,
+    #lightbox-next {
+      display: flex;
+    }
   }
 
   #lightbox-caption {
@@ -618,21 +664,28 @@ figcaption {
   }
 
   #lightbox-close {
+    display: flex;
     position: fixed;
+    z-index: 1;
     top: $spacing-m-24;
     right: $spacing-m-24;
+  }
+
+  #lightbox-close,
+  #lightbox-prev,
+  #lightbox-next {
     background: none;
     border: none;
     color: rgba(255, 255, 255, 0.7);
     cursor: pointer;
     padding: 8px;
-    display: flex;
     outline: none;
     transition-property: scale, color;
     transition-duration: 0.05s;
     transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: white;
     }
 
@@ -648,10 +701,27 @@ iframe {
   margin: $spacing-lg-32 0;
 }
 
-// Square images in a row of three
+// Square images across one row, sized to fit: up to 5 per row, or 3 on mobile
 .image-grid {
+  --columns: 5;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  @for $n from 1 through 4 {
+    &:has(> :nth-child(#{$n}):last-child) {
+      --columns: #{$n};
+    }
+  }
+  @media (max-width: 540px) {
+    &,
+    &:has(> :nth-child(4):last-child) {
+      --columns: 3;
+    }
+    @for $n from 1 through 2 {
+      &:has(> :nth-child(#{$n}):last-child) {
+        --columns: #{$n};
+      }
+    }
+  }
   gap: $spacing-xs-8;
   margin: $spacing-lg-32 0;
   figure {
@@ -679,6 +749,14 @@ iframe {
     // Beat the inline size in Bandcamp's pasted embed code
     width: calc(100% + 2px) !important;
     height: calc(100% + 2px) !important;
+  }
+}
+
+// Player with full-width square artwork: as tall as it is wide, plus the controls
+.bandcamp-embed.large-artwork {
+  container-type: inline-size;
+  iframe {
+    height: calc(100cqw + 119px) !important;
   }
 }
 
