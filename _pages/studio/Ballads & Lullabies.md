@@ -1,6 +1,6 @@
 ---
 layout: page
-title: ballads & lullabies
+title: Ballads & Lullabies
 permalink: /balladsandlullabies
 date: 2026-10-30
 tags:
