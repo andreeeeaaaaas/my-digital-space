@@ -22,7 +22,8 @@ Two tracks printed to a CD as a Christmas present, plus family photos digital ar
 ![[assets/studio/eldest-someday-2.webp]]
 </div>
 
-"Eldest" was written on a trip down to the Southern Highlands, under the trees with [[Ziggy]] next to me watching rabbits run around the lawn; it was initially called Run, Rabbit Run. "Someday" was originally sketched out for my live set for [[parao|Parao]] in 2024 and uses lots of the samples and snippets from childhood family videos and VHS tapes.
+
+"Eldest" was written on a trip down to the Southern Highlands, under the trees with [[Ziggy]] next to me watching rabbits run around the lawn. "Someday" was originally sketched out for my live set for [[parao|Parao]] in 2024 and uses lots of the samples and snippets from childhood family videos and VHS tapes.
 
 <figure>
 	<video class="contain" src="assets/studio/eldest-someday-4.mp4" poster="assets/studio/eldest-someday-4-poster.webp" width="1080" height="1080" autoplay muted loop playsinline preload="metadata" aria-label="Playing acoustic guitar on the grass under a large tree, with a dog lying alongside"></video>

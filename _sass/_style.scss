@@ -701,7 +701,7 @@ iframe {
   margin: $spacing-lg-32 0;
 }
 
-// Square images across one row, sized to fit: up to 5 per row, or 3 on mobile
+// Square images across one row, sized to fit: up to 5 per row
 .image-grid {
   --columns: 5;
   display: grid;
@@ -709,17 +709,6 @@ iframe {
   @for $n from 1 through 4 {
     &:has(> :nth-child(#{$n}):last-child) {
       --columns: #{$n};
-    }
-  }
-  @media (max-width: 540px) {
-    &,
-    &:has(> :nth-child(4):last-child) {
-      --columns: 3;
-    }
-    @for $n from 1 through 2 {
-      &:has(> :nth-child(#{$n}):last-child) {
-        --columns: #{$n};
-      }
     }
   }
   gap: $spacing-xs-8;
