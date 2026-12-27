@@ -31,6 +31,20 @@
     video.replaceWith(frame);
     frame.appendChild(video);
 
+    // Covers the play button iOS draws on the video when it blocks autoplay, until playback starts
+    if (video.poster && video.paused) {
+      const cover = document.createElement('div');
+      cover.className = 'video-cover';
+      cover.style.backgroundImage = 'url(' + JSON.stringify(video.poster) + ')';
+      cover.addEventListener('click', function () {
+        video.play();
+      });
+      video.addEventListener('playing', function () {
+        cover.remove();
+      }, { once: true });
+      frame.appendChild(cover);
+    }
+
     function button(icon, text) {
       const b = document.createElement('button');
       b.type = 'button';

@@ -495,12 +495,17 @@ figure.side-by-side {
 // Pause and restart buttons over a looping video (see video-controls.js)
 .video-frame {
   position: relative;
+}
 
-  // iOS draws its own play button when it blocks autoplay, as in Low Power Mode. Ours shows instead.
-  video::-webkit-media-controls-start-playback-button {
-    display: none !important;
-    -webkit-appearance: none;
-  }
+// The poster again, over the video until it first plays. iOS draws a big play button on the video
+// when it blocks autoplay (as in Low Power Mode) and CSS can't remove it, so this covers it.
+.video-cover {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg-secondary) center / contain no-repeat;
+  border-radius: $border-radius-md;
+  outline: 1px solid var(--color-image-outline);
+  outline-offset: -1px;
 }
 
 // Spans the bottom edge: play/pause on the left, the rest pushed to the right
