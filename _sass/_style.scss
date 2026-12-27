@@ -495,6 +495,12 @@ figure.side-by-side {
 // Pause and restart buttons over a looping video (see video-controls.js)
 .video-frame {
   position: relative;
+
+  // iOS draws its own play button when it blocks autoplay, as in Low Power Mode. Ours shows instead.
+  video::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    -webkit-appearance: none;
+  }
 }
 
 // Spans the bottom edge: play/pause on the left, the rest pushed to the right
@@ -526,9 +532,10 @@ figure.side-by-side {
 }
 
 // Touch screens have no hover, so a tap on the video toggles them instead (see video-controls.js).
+// They always show while paused, including when autoplay is blocked.
 // Hidden buttons stop catching taps, so a tap in a corner reveals them rather than pressing one blind.
 @media (hover: none) {
-  .video-frame:not(.controls-shown, :has(:focus-visible)) .video-controls {
+  .video-frame:not(.controls-shown, .is-paused, :has(:focus-visible)) .video-controls {
     opacity: 0;
 
     .video-btn {

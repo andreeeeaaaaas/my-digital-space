@@ -3,7 +3,7 @@
 // so they can autoplay).
 // With reduced motion on, videos start paused. Without JavaScript they just autoplay.
 // On touch screens the controls stay hidden until the video is tapped, then fade after a few
-// seconds of playback.
+// seconds of playback. They show whenever it's paused, and a tap on the paused video plays it.
 (function () {
   const icon = function (body) {
     return '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">' + body + '</svg>';
@@ -73,7 +73,7 @@
     }
     sync();
 
-    // Touch: tapping the video shows or hides the controls. They stay up while paused,
+    // Touch: tapping the video plays it if paused, or shows or hides the controls. They stay up while paused,
     // and any button press restarts the countdown.
     let hideTimer;
     function scheduleHide() {
@@ -85,6 +85,10 @@
     }
     video.addEventListener('click', function () {
       if (!noHover.matches) return;
+      if (video.paused) {
+        video.play();
+        return;
+      }
       if (frame.classList.toggle('controls-shown')) scheduleHide();
       else clearTimeout(hideTimer);
     });
