@@ -3,7 +3,7 @@
 // so they can autoplay).
 // With reduced motion on, videos start paused. Without JavaScript they just autoplay.
 // On touch screens the controls stay hidden until the video is tapped, then fade after a few
-// seconds of playback. They show whenever it's paused, and a tap on the paused video plays it.
+// seconds of playback.
 (function () {
   const icon = function (body) {
     return '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">' + body + '</svg>';
@@ -30,20 +30,6 @@
     frame.className = 'video-frame';
     video.replaceWith(frame);
     frame.appendChild(video);
-
-    // Covers the play button iOS draws on the video when it blocks autoplay, until playback starts
-    if (video.poster && video.paused) {
-      const cover = document.createElement('div');
-      cover.className = 'video-cover';
-      cover.style.backgroundImage = 'url(' + JSON.stringify(video.poster) + ')';
-      cover.addEventListener('click', function () {
-        video.play();
-      });
-      video.addEventListener('playing', function () {
-        cover.remove();
-      }, { once: true });
-      frame.appendChild(cover);
-    }
 
     function button(icon, text) {
       const b = document.createElement('button');
@@ -87,7 +73,7 @@
     }
     sync();
 
-    // Touch: tapping the video plays it if paused, or shows or hides the controls. They stay up while paused,
+    // Touch: tapping the video shows or hides the controls. They stay up while paused,
     // and any button press restarts the countdown.
     let hideTimer;
     function scheduleHide() {
@@ -99,10 +85,6 @@
     }
     video.addEventListener('click', function () {
       if (!noHover.matches) return;
-      if (video.paused) {
-        video.play();
-        return;
-      }
       if (frame.classList.toggle('controls-shown')) scheduleHide();
       else clearTimeout(hideTimer);
     });
