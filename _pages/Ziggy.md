@@ -4,9 +4,10 @@ title: Ziggy
 permalink: /ziggy
 description: My 4 year old, perpetually smiling, slightly overweight, Finnish-Lapphund son
 ---
-<img src="assets/ziggy.jpeg"/>
-
-<p class="figcaption">The bestest boy in the whole world.</p>
+<figure>
+	<img src="assets/ziggy.jpeg"/>
+	<figcaption>The bestest boy in the whole world.</figcaption>
+</figure>
 
 Some of his best qualities include:
 - Fetches
